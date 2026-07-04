@@ -1,7 +1,11 @@
 import { Button, Card, Flex } from "antd";
 import { Link } from "react-router-dom";
+import { useCartStore } from "../store/cartStore";
+import { toast } from "react-toastify";
 
 const ProductCard = ({ product }) => {
+  const addToCart = useCartStore((state) => state.addToCart);
+
   return (
     <div className="border rounded-lg shadow hover:shadow-lg transition p-4">
       <Card className="h-full">
@@ -26,6 +30,16 @@ const ProductCard = ({ product }) => {
             </Button>
           </Link>
 
+          <Button
+            type="primary"
+            onClick={() => {
+              addToCart(product);
+              toast.success(`${product.title} added to cart`);
+            }}
+          >
+            Add to cart
+          </Button>
+          
         </Flex>
       </Card>
     </div>

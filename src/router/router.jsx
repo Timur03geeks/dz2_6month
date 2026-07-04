@@ -4,6 +4,7 @@ import HomePage from "../pages/HomePage";
 import ProductsPage from "../pages/ProductsPage";
 import ProductsDetailPage from "../pages/ProductsDetailPage";
 import NotFoundPage from "../pages/NotFoundPage";
+import CartPage from "../pages/CartPage";
 
 import { getProducts, getProduct } from "../api/productsApi";
 
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
         path: "products/:id",
         element: <ProductsDetailPage />,
         loader: ({ params }) => getProduct(params.id),
+      },
+      {
+        path: "cart",
+        element: <CartPage />
       },
       {
         path: "*",
